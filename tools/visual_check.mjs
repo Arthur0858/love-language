@@ -1,12 +1,13 @@
 import { access, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { homedir } from 'node:os';
 
 async function loadPlaywright() {
   const candidates = [
     'playwright',
     process.env.PLAYWRIGHT_MODULE_PATH,
-    '/Users/mac/Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js',
-    '/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',
+    join(homedir(), 'Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js'),
+    join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'),
   ].filter(Boolean);
 
   let lastError;
@@ -337,7 +338,7 @@ async function findCachedChromium() {
     return firstExistingPath([process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH]);
   }
 
-  const cacheRoot = '/Users/mac/Library/Caches/ms-playwright';
+  const cacheRoot = join(homedir(), 'Library/Caches/ms-playwright');
   let entries = [];
   try {
     entries = await readdir(cacheRoot);

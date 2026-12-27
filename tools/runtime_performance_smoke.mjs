@@ -1,11 +1,12 @@
 import { access, mkdir, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
 
 async function loadPlaywright() {
   const candidates = [
     process.env.PLAYWRIGHT_MODULE_PATH,
-    '/Users/mac/Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js',
-    '/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',
+    join(homedir(), 'Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js'),
+    join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'),
     'playwright',
   ].filter(Boolean);
 
@@ -25,8 +26,8 @@ async function loadPlaywright() {
 async function browserLaunchOptions() {
   const candidates = [
     process.env.CHROMIUM_EXECUTABLE_PATH,
-    '/Users/mac/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell',
-    '/Users/mac/Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+    join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
+    join(homedir(), 'Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'),
   ].filter(Boolean);
   for (const executablePath of candidates) {
     try {

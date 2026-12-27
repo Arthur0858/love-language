@@ -1,6 +1,8 @@
 import { access, mkdir, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 const run = promisify(execFile);
 const base = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
@@ -11,7 +13,7 @@ async function loadPlaywright() {
   const candidates = [
     'playwright',
     process.env.PLAYWRIGHT_MODULE_PATH,
-    '/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',
+    join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'),
   ].filter(Boolean);
   let lastError;
   for (const candidate of candidates) {

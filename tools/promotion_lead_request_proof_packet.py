@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import subprocess
 import sys
 from datetime import date
@@ -150,7 +151,8 @@ def validate(rows: list[dict[str, str]], playbook: dict, writeback: dict, lead_r
             continue
         files += 1
         text = path.read_text(encoding="utf-8")
-        if "sample@example.com" in text or "s755102" in text:
+        personal_marker = os.environ.get("LOVETYPES_FORBIDDEN_PERSONAL_EMAIL_LOCAL", "").strip()
+        if "sample@example.com" in text or (personal_marker and personal_marker in text):
             issues.append(f"{label}: template must not contain a real-looking personal email")
         if "<REAL_REPLY_EMAIL>" not in text:
             issues.append(f"{label}: template must keep the real email placeholder")

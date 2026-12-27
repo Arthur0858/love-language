@@ -6,7 +6,7 @@ LoveTypes is deployed as a static Cloudflare Pages project.
 
 - Production domain: `https://lovetypes.tw/`
 - Pages project: `lovetypes`
-- Account id: `e6780ef96bb6f53eba1dbc4d6dfa7376`
+- Account id: `<CLOUDFLARE_ACCOUNT_ID>`
 - Default branch label: `main`
 - Token file: `~/.config/lovetypes/cloudflare-pages.token`
 

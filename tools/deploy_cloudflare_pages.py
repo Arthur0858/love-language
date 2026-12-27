@@ -20,7 +20,6 @@ from urllib.request import Request, urlopen
 
 
 API_BASE = "https://api.cloudflare.com/client/v4"
-DEFAULT_ACCOUNT_ID = "e6780ef96bb6f53eba1dbc4d6dfa7376"
 DEFAULT_PROJECT_NAME = "lovetypes"
 DEFAULT_BRANCH = "main"
 DEFAULT_TOKEN_FILE = Path.home() / ".config" / "lovetypes" / "cloudflare-pages.token"
@@ -146,7 +145,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--site-dir", default=str(repo_root / "dist"), help="Built site directory. Defaults to dist/.")
     parser.add_argument(
         "--account-id",
-        default=os.environ.get("CLOUDFLARE_ACCOUNT_ID", DEFAULT_ACCOUNT_ID),
+        default=os.environ.get("CLOUDFLARE_ACCOUNT_ID"),
         help="Cloudflare account id.",
     )
     parser.add_argument(

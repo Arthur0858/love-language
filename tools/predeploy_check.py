@@ -222,7 +222,7 @@ def find_node() -> str:
 
     candidates = [
         shutil.which("node"),
-        "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        str(Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"),
     ]
     for candidate in candidates:
         if candidate and Path(candidate).exists():

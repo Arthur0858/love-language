@@ -1,11 +1,13 @@
 import { mkdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 
 async function loadPlaywright() {
   const candidates = [
     'playwright',
     process.env.PLAYWRIGHT_MODULE_PATH,
-    '/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',
+    join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'),
   ].filter(Boolean);
   let lastError;
   for (const candidate of candidates) {

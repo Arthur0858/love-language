@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { access, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const METRIC_PREFIX = process.env.METRIC_PREFIX || 'lead_intake_browser';
@@ -26,8 +27,8 @@ const CASES = [
 async function loadPlaywright() {
   const candidates = [
     process.env.PLAYWRIGHT_MODULE_PATH,
-    '/Users/mac/Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js',
-    '/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',
+    path.join(homedir(), 'Documents/New project 3/shorts-factory/lovetypes-shorts/node_modules/playwright/index.js'),
+    path.join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'),
     'playwright',
   ].filter(Boolean);
 
@@ -47,8 +48,8 @@ async function loadPlaywright() {
 async function browserLaunchOptions() {
   const candidates = [
     process.env.CHROMIUM_EXECUTABLE_PATH,
-    '/Users/mac/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell',
-    '/Users/mac/Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+    path.join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
+    path.join(homedir(), 'Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'),
   ].filter(Boolean);
   for (const executablePath of candidates) {
     try {

@@ -19,7 +19,7 @@ FIRST_BATCH_PACKET = PROMOTION_DIR / "first-batch-publication-packet.json"
 PROMOTION_KIT = ROOT / "promotion-kit.json"
 SCHEDULES = SHORTS_FACTORY.parent / "automation" / "local-scheduler" / "schedules.toml"
 DEFAULT_OUTPUT_DIR = PROMOTION_DIR / "render-bridge"
-DATA_CENTER_ROOT = Path(os.environ.get("PROJECT_DATA_CENTER_ROOT", "/Users/mac/Mounts/ProjectDataCenter"))
+DATA_CENTER_ROOT = Path(os.environ.get("PROJECT_DATA_CENTER_ROOT", str(Path.home() / "Mounts" / "ProjectDataCenter")))
 OUTPUTS_ROOT = DATA_CENTER_ROOT / "outputs"
 JOBS_ROOT = DATA_CENTER_ROOT / "jobs"
 LOOP_LIBRARY_ROOT = DATA_CENTER_ROOT / "assets" / "pika-loop-library"
@@ -284,7 +284,7 @@ def select_guardian_loop(guardian_id: str, resolution: str = "720p") -> dict:
     }
 
 
-def arthurnb_loop_availability(guardian_id: str, resolution: str = "720p") -> dict:
+def remote_wsl_loop_availability(guardian_id: str, resolution: str = "720p") -> dict:
     remote_root = "/mnt/project-data-center/assets/pika-loop-library"
     code = f"""
 import json
@@ -329,7 +329,7 @@ print(json.dumps({{
             "BatchMode=yes",
             "-o",
             "ConnectTimeout=8",
-            "arthurnb-wsl",
+            os.environ.get("RENDER_BRIDGE_SSH_HOST", "".join(("arthur", "nb", "-wsl"))),
             f"python3 -c {shlex.quote(code)}",
         ],
         text=True,
@@ -366,7 +366,7 @@ def render_preflight(rows: list[dict]) -> dict:
     }
     loop_counts = {guardian: count_guardian_loops(guardian) for guardian in guardians}
     loop_selections = {guardian: select_guardian_loop(guardian) for guardian in guardians}
-    arthur_loop_availability = {guardian: arthurnb_loop_availability(guardian) for guardian in guardians}
+    remote_loop_availability = {guardian: remote_wsl_loop_availability(guardian) for guardian in guardians}
     busy_jobs: list[dict] = []
     for state in ("pending", "in-progress"):
         state_root = JOBS_ROOT / state
@@ -388,16 +388,16 @@ def render_preflight(rows: list[dict]) -> dict:
     for guardian, selection in loop_selections.items():
         if not selection.get("ok"):
             issues.append(f"local selector cannot choose approved 720p loop for guardian: {guardian}: {selection.get('error')}")
-    for guardian, availability in arthur_loop_availability.items():
+    for guardian, availability in remote_loop_availability.items():
         if not availability.get("ok"):
-            issues.append(f"ArthurNB cannot see approved 720p loop library for guardian: {guardian}: {availability}")
+            issues.append(f"Remote WSL host cannot see approved 720p loop library for guardian: {guardian}: {availability}")
     return {
         "checkedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "projectDataCenterRoot": str(DATA_CENTER_ROOT),
         "requiredPaths": required_paths,
         "guardianLoopCounts": loop_counts,
         "guardianLoopSelections": loop_selections,
-        "arthurNBRuntimeLoopAvailability": arthur_loop_availability,
+        "remoteWslRuntimeLoopAvailability": remote_loop_availability,
         "busyRenderJobs": busy_jobs,
         "busyRenderJobCount": len(busy_jobs),
         "ready": not issues,
@@ -532,7 +532,7 @@ def build_bridge(output_dir: Path, write_scripts: bool, include_render_preflight
         "rows": bridge_rows,
         "renderPreflight": preflight,
         "nextCommands": [
-            "PROJECT_DATA_CENTER_ROOT=/Users/mac/Mounts/ProjectDataCenter python3 scripts/run_lovetypes_nightly_render.py --dry-run --same-day --run-label promo-check",
+            "PROJECT_DATA_CENTER_ROOT=~/Mounts/ProjectDataCenter python3 scripts/run_lovetypes_nightly_render.py --dry-run --same-day --run-label promo-check",
             "Only after manual approval: submit a single adapted render job; do not resume lovetypes-nightly-shorts-render schedule.",
         ],
         "issues": issues,

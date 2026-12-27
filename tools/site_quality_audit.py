@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -51,8 +52,11 @@ FORBIDDEN_ADSENSE_SCRIPT_SNIPPETS = {
 FORBIDDEN_CONTACT_SNIPPETS = {
     "contact@parenttechchecklist.com",
     "parenttechchecklist.com",
-    "s755102@gmail.com",
 }
+# Personal address is supplied only via environment so it is not stored in the public repo.
+_FORBIDDEN_PERSONAL_CONTACT = os.environ.get("LOVETYPES_FORBIDDEN_PERSONAL_EMAIL", "").strip()
+if _FORBIDDEN_PERSONAL_CONTACT:
+    FORBIDDEN_CONTACT_SNIPPETS.add(_FORBIDDEN_PERSONAL_CONTACT)
 FORBIDDEN_PUBLIC_DRAFT_SNIPPETS = {
     "PAID REPORT MVP",
     "REPORT MVP",

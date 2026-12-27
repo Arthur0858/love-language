@@ -24,7 +24,7 @@ PUBLIC_DEPLOY_PATH = ROOT / "tools" / "public_deploy_smoke.py"
 ISSUE_KEY_RE = re.compile(r"([A-Za-z0-9_:-]*(?:_issues|issues))=")
 PUBLIC_PY_COUNTER_RE = re.compile(r'print\(f?"(public_[A-Za-z0-9_]+)=')
 PUBLIC_JS_COUNTER_RE = re.compile(r"console\.log\(\s*[`\"'](public_[A-Za-z0-9_]+)=")
-NODE_FALLBACK_PATH = Path("/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node")
+NODE_FALLBACK_PATH = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
 SITE_HEALTH_LOCAL_AUDIT_TOOLS = {
     "site_quality": "tools/site_quality_audit.py",
     "content_uniqueness": "tools/content_uniqueness_audit.py",
